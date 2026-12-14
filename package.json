@@ -1,0 +1,27 @@
+{
+  "name": "skillbench",
+  "version": "0.1.0",
+  "description": "Banc d'essai de non-régression pour les skills Claude Code",
+  "type": "module",
+  "bin": {
+    "skillbench": "dist/src/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "pretest": "npm run build",
+    "test": "jasmine 'dist/spec/**/*.spec.js'"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/jasmine": "^7.0.0",
+    "@types/node": "^22.20.8",
+    "jasmine": "^7.1.0",
+    "typescript": "^7.0.2"
+  }
+}

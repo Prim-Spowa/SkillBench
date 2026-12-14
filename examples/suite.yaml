@@ -1,0 +1,16 @@
+skill: ./skills/commit-message
+runs: 3
+threshold: 0.66
+max_budget_usd: 0.5
+cases:
+  - name: correction de bug
+    prompt: "/commit-message J'ai corrigé un plantage quand la liste des clients est vide."
+    checks:
+      - matches: "^fix(\\([a-z-]+\\))?: "
+      - max_words: 40
+  - name: se déclenche sans être nommé
+    prompt: "Rédige le message de commit du changement décrit dans changement.txt"
+    fixtures: ./fixtures
+    checks:
+      - skill_used: commit-message
+      - matches: "^fix"

@@ -1,0 +1,1 @@
+La liste des clients plante quand elle est vide : ajout d une garde.
